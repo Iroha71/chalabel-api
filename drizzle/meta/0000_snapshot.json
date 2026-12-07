@@ -1,5 +1,5 @@
 {
-  "id": "3c1e8a6c-affc-4a91-aab1-bc2be5b61cc9",
+  "id": "f95db662-1b24-4d9e-bc1e-a284a6d9e480",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -38,6 +38,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'属性なし'"
+        },
+        "image_path": {
+          "name": "image_path",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
