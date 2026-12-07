@@ -1,10 +1,9 @@
-import type { Characters } from "../db/schema.js";
-import { characterRepository } from "../repositories/character-repository.js";
+import type { Character } from '../db/schema.js';
+import { characterRepository } from '../repositories/character-repository.js';
 
-export async function getCharactersUseCase(sub:string, repo=characterRepository): Promise<Characters[] | null> {
-  try {
-    return await repo.getAll(sub);
-  } catch (err) {
-    throw err;
-  }
+export async function getCharactersUseCase(
+  sub: string,
+  repo = characterRepository,
+): Promise<Character[]> {
+  return await repo.getAll(sub);
 }

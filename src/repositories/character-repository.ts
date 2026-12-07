@@ -1,14 +1,13 @@
-import { eq } from "drizzle-orm";
-import { db } from "../db/client.js";
-import { characters, type Characters } from "../db/schema.js";
+import { eq } from 'drizzle-orm';
+import { db } from '../db/client.js';
+import { characters, type Character } from '../db/schema.js';
 
 export class CharacterRepository {
-  async getAll(sub:string): Promise<Characters[]> {
-    try {
-      return await db.select().from(characters).where(eq(characters.userSub, sub));
-    } catch (err) {
-      throw err;
-    }
+  async getAll(sub: string): Promise<Character[]> {
+    return await db
+      .select()
+      .from(characters)
+      .where(eq(characters.userSub, sub));
   }
 }
 
