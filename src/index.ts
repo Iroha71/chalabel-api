@@ -21,13 +21,7 @@ app.get('/characters', requireAuth, async (c) => {
 
     return c.json(charas);
   } catch (err) {
-    if (err instanceof Error)
-      return c.json(
-        {
-          message: `キャラクターの取得に失敗しました。もう一度お試しください。 ${err.message}`,
-        },
-        500,
-      );
+    console.log(err);
     return c.json(
       { message: 'キャラクターの取得に失敗しました。もう一度お試しください。' },
       500,
