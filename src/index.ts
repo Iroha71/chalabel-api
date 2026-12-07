@@ -4,6 +4,7 @@ import type { AppEnv } from "./types/app.js";
 import { requireAuth } from "./middleware/auth.js";
 import { db } from "./db/client.js";
 import { characters } from "./db/schema.js";
+import { getCharactersUseCase } from "./usecases/getCharactersUseCase.js";
 
 const app = new Hono<AppEnv>();
 
@@ -18,11 +19,13 @@ app.use(requireAuth).get("/me", (c) => {
 app.use(requireAuth).get("/characters", async (c) => {
   const { sub } = c.get("auth");
   try {
-    const charas = await db.select().from(characters);
+    const charas = await getCharactersUseCase(sub);
 
     return c.json(charas);
   } catch (err) {
-    return c.json({ message: String(err) }, 500);
+    if (err instanceof Error)
+      return c.json({message: `キャラクターの取得に失敗しました。もう一度お試しください。 ${err.message}`}, 500)
+    return c.json({message: "キャラクターの取得に失敗しました。もう一度お試しください。"}, 500);
   }
 });
 
