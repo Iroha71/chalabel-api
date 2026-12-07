@@ -10,11 +10,11 @@ app.get('/', (c) => {
   return c.text('Hello Hono!');
 });
 
-app.use(requireAuth).get('/me', (c) => {
+app.get('/me', requireAuth, (c) => {
   return c.text(c.get('auth').sub);
 });
 
-app.use(requireAuth).get('/characters', async (c) => {
+app.get('/characters', requireAuth, async (c) => {
   const { sub } = c.get('auth');
   try {
     const charas = await getCharactersUseCase(sub);
