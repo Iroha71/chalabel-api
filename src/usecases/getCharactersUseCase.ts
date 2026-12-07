@@ -4,6 +4,6 @@ import { characterRepository } from '../repositories/character-repository.js';
 export async function getCharactersUseCase(
   sub: string,
   repo = characterRepository,
-): Promise<Character[]> {
+): Promise<Omit<Character, 'userSub'>[]> {
   return await repo.getAll(sub);
 }
