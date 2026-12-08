@@ -18,9 +18,9 @@ app.get('/me', requireAuth, (c) => {
 app.get('/characters', requireAuth, async (c) => {
   const { sub } = c.get('auth');
   try {
-    const charas = await getCharactersUseCase(sub);
+    const characters = await getCharactersUseCase(sub);
 
-    return c.json(toCharacterModelCollection(charas));
+    return c.json(toCharacterModelCollection(characters));
   } catch (err) {
     console.log(err);
     return c.json(
