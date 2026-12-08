@@ -1,20 +1,24 @@
-import z, { number, string } from 'zod';
+import z from 'zod';
 import type { Character } from '../db/schema.js';
 
 export const characterModel = z.object({
-  id: number().int(),
-  name: string()
-    .min(1, { error: '名前は必須です' })
-    .max(50, { error: '名前は50文字以内で入力してください' }),
-  description: string()
-    .max(255, { error: '説明は255文字以内で入力してください' })
+  id: z.number().int(),
+  name: z
+    .string()
+    .min(1, { message: '名前は必須です' })
+    .max(50, { message: '名前は50文字以内で入力してください' }),
+  description: z
+    .string()
+    .max(255, { message: '説明は255文字以内で入力してください' })
     .nullable(),
-  attributes: string()
-    .min(1, { error: '属性は必須です' })
-    .max(50, { error: '属性は50文字以内で入力してください' })
+  attributes: z
+    .string()
+    .min(1, { message: '属性は必須です' })
+    .max(50, { message: '属性は50文字以内で入力してください' })
     .default('属性なし'),
-  imagePath: string()
-    .max(255, { error: '画像パスは255文字以内で設定してください' })
+  imagePath: z
+    .string()
+    .max(255, { message: '画像パスは255文字以内で設定してください' })
     .nullable(),
 });
 
