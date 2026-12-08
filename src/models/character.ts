@@ -1,4 +1,4 @@
-import z from 'zod';
+import { z } from 'zod';
 import type { Character } from '../db/schema.js';
 
 export const characterModel = z.object({
