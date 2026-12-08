@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import type { AppEnv } from './types/app.js';
 import { requireAuth } from './middleware/auth.js';
 import { getCharactersUseCase } from './usecases/getCharactersUseCase.js';
+import { toCharacterModelCollection } from './models/character.js';
 
 const app = new Hono<AppEnv>();
 
@@ -19,7 +20,7 @@ app.get('/characters', requireAuth, async (c) => {
   try {
     const charas = await getCharactersUseCase(sub);
 
-    return c.json(charas);
+    return c.json(toCharacterModelCollection(charas));
   } catch (err) {
     console.log(err);
     return c.json(
