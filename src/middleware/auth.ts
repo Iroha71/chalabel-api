@@ -18,7 +18,7 @@ export const requireAuth = createMiddleware(async (c, next) => {
     const payload = await verifier.verify(token);
     c.set("auth", {
       sub: payload.sub,
-      permission: payload["cognito:groups"] ?? [],
+      permissions: payload["cognito:groups"] ?? [],
       token,
     });
   } catch {

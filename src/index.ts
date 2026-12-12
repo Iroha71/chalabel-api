@@ -1,16 +1,33 @@
-import { serve } from "@hono/node-server";
-import { Hono } from "hono";
-import type { AppEnv } from "./types/app.js";
-import { requireAuth } from "./middleware/auth.js";
+import { serve } from '@hono/node-server';
+import { Hono } from 'hono';
+import type { AppEnv } from './types/app.js';
+import { requireAuth } from './middleware/auth.js';
+import { getCharactersUseCase } from './usecases/getCharactersUseCase.js';
+import { toCharacterModelCollection } from './models/character.js';
 
 const app = new Hono<AppEnv>();
 
-app.get("/", (c) => {
-  return c.text("Hello Hono!");
+app.get('/', (c) => {
+  return c.text('Hello Hono!');
 });
 
-app.use(requireAuth).get("/me", (c) => {
-  return c.text(c.get("auth").sub);
+app.get('/me', requireAuth, (c) => {
+  return c.text(c.get('auth').sub);
+});
+
+app.get('/characters', requireAuth, async (c) => {
+  const { sub } = c.get('auth');
+  try {
+    const characters = await getCharactersUseCase(sub);
+
+    return c.json(toCharacterModelCollection(characters));
+  } catch (err) {
+    console.log(err);
+    return c.json(
+      { message: 'キャラクターの取得に失敗しました。もう一度お試しください。' },
+      500,
+    );
+  }
 });
 
 serve(
